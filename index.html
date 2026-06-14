@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Death Note</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Courier New', monospace;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#000;
+    color:white;
+    overflow-x:hidden;
+}
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,.75);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+nav h2{
+    color:red;
+    letter-spacing:3px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:red;
+}
+
+.floating-book{
+    position:fixed;
+    left:100px;
+    top:100px;
+    z-index:999;
+    pointer-events:none;
+}
+
+.floating-book img{
+    width:220px;
+    height:280px;
+    object-fit:cover;
+    border-radius:10px;
+    box-shadow:0 0 35px rgba(255,0,0,.8);
+}
+
+.hero{
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    overflow:hidden;
+}
+
+.bg-gif{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.75);
+    z-index:-1;
+}
+
+.hero-content{
+    max-width:800px;
+    animation:fadeIn 2s ease;
+}
+
+.hero h1{
+    font-size:85px;
+    color:white;
+    text-shadow:0 0 25px red;
+    margin-bottom:20px;
+    letter-spacing:5px;
+}
+
+.hero p{
+    font-size:22px;
+    color:#ccc;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:red;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:5px;
+    transition:.4s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px red;
+}
+
+.section{
+    padding:100px 8%;
+    text-align:center;
+}
+
+.section h2{
+    color:red;
+    font-size:42px;
+    margin-bottom:50px;
+    text-shadow:0 0 15px red;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#111;
+    padding:30px;
+    border:1px solid #333;
+    border-radius:10px;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:red;
+    box-shadow:0 0 25px rgba(255,0,0,.3);
+}
+
+.card h3{
+    color:white;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#aaa;
+    line-height:1.7;
+}
+
+.about-text{
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
+    color:#ddd;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#050505;
+    color:#999;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav a{
+        margin:0 8px;
+    }
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .hero p{
+        font-size:17px;
+    }
+
+    .floating-book{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-book">
+    <img
+    src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUybzQwZ2hrbm9maGlkdXE2bzR2ZTF5MHRwazh5emdlZGs0NHFodmZwcSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/jzIKZuGIv7T1K/200.gif"
+    alt="Death Note">
+</div>
+
+<nav>
+    <h2>DEATH NOTE</h2>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#rules">Rules</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+
+    <img
+    src="https://media1.tenor.com/m/9C-wnbKI-IQAAAAd/death-note.gif"
+    class="bg-gif"
+    alt="Death Note Background">
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>DEATH NOTE</h1>
+
+        <p>
+            The human whose name is written in this note shall die.
+        </p>
+
+        <a href="#rules" class="btn">Read Rules</a>
+    </div>
+
+</section>
+
+<section class="section" id="rules">
+
+    <h2>Death Note Rules</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Rule 01</h3>
+            <p>The human whose name is written in this note shall die.</p>
+        </div>
+
+        <div class="card">
+            <h3>Rule 02</h3>
+            <p>The writer must have the person's face in mind while writing the name.</p>
+        </div>
+
+        <div class="card">
+            <h3>Rule 03</h3>
+            <p>If the cause of death is written within 40 seconds, it will happen.</p>
+        </div>
+
+        <div class="card">
+            <h3>Rule 04</h3>
+            <p>Details of death should be written in the next 6 minutes and 40 seconds.</p>
+        </div>
+
+        <div class="card">
+            <h3>Rule 05</h3>
+            <p>The Death Note will not affect humans less than 780 days old.</p>
+        </div>
+
+        <div class="card">
+            <h3>Rule 06</h3>
+            <p>Once the note touches the human world, it belongs to the human world.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="about">
+
+    <h2>About</h2>
+
+    <p class="about-text">
+        Death Note is a dark anime series about a mysterious notebook with deadly power.
+        This website is created using HTML, CSS, and JavaScript with a fullscreen GIF
+        background, animated cards, and a bouncing Death Note book.
+    </p>
+
+</section>
+
+<footer>
+    Created by Soorya S Rajesh
+</footer>
+
+<script>
+const book = document.querySelector(".floating-book");
+
+let x = 100;
+let y = 100;
+let dx = 4;
+let dy = 3;
+let rotation = 0;
+
+function moveBook(){
+    const maxX = window.innerWidth - book.offsetWidth;
+    const maxY = window.innerHeight - book.offsetHeight;
+
+    x += dx;
+    y += dy;
+    rotation += 2;
+
+    if(x <= 0 || x >= maxX){
+        dx *= -1;
+    }
+
+    if(y <= 0 || y >= maxY){
+        dy *= -1;
+    }
+
+    book.style.left = x + "px";
+    book.style.top = y + "px";
+    book.style.transform = `rotate(${rotation}deg)`;
+
+    requestAnimationFrame(moveBook);
+}
+
+moveBook();
+</script>
+
+</body>
+</html>
